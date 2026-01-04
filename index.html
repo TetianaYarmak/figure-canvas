@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canvas Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <div class="container">
+    <!-- Панель налаштувань -->
+    <div class="controls">
+      <h2>Налаштування фігури</h2>
+
+      <div class="control-group">
+        <label for="shapeType">Тип фігури:</label>
+        <select id="shapeType">
+          <option value="circle">Коло</option>
+          <option value="rectangle">Прямокутник / Квадрат</option>
+          <option value="polygon">Багатокутник (Polygon)</option>
+        </select>
+      </div>
+
+      <!-- Розміри для прямокутника -->
+      <div id="rectInputs" class="input-section hidden">
+        <div class="control-group">
+          <label for="width">Ширина (px):</label>
+          <input type="number" id="width" value="150">
+        </div>
+        <div class="control-group">
+          <label for="height">Висота (px):</label>
+          <input type="number" id="height" value="100">
+        </div>
+      </div>
+
+      <!-- Розміри для кола та багатокутника -->
+      <div id="radiusInput" class="input-section">
+        <div class="control-group">
+          <label for="radius">Радіус / Розмір (px):</label>
+          <input type="number" id="radius" value="100">
+        </div>
+      </div>
+
+      <!-- Кількість сторін для багатокутника -->
+      <div id="sidesInput" class="input-section hidden">
+        <div class="control-group">
+          <label for="sides">Кількість кутів:</label>
+          <input type="number" id="sides" value="5" min="3" max="20">
+        </div>
+      </div>
+
+      <!-- Колір та позиція -->
+      <div class="control-group">
+        <label for="color">Колір заливки:</label>
+        <input type="color" id="color" value="#3498db">
+      </div>
+
+      <div class="control-group">
+        <label for="borderColor">Колір обводки:</label>
+        <input type="color" id="borderColor" value="#2c3e50">
+      </div>
+
+      <div class="control-group">
+        <label for="posX">Позиція X:</label>
+        <input type="number" id="posX" placeholder="Центр">
+      </div>
+      <div class="control-group">
+        <label for="posY">Позиція Y:</label>
+        <input type="number" id="posY" placeholder="Центр">
+      </div>
+
+      <button id="drawBtn">Намалювати</button>
+      <button id="clearBtn" class="secondary">Очистити полотно</button>
+    </div>
+
+    <!-- Область малювання -->
+    <div class="canvas-area">
+      <canvas id="myCanvas"></canvas>
+    </div>
+  </div>
+
+</body>
+
+</html>
